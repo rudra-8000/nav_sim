@@ -30,23 +30,23 @@ HUMAN_RADIUS = 0.45
 BOX_HALF     = 0.4
 
 FPS = 30
-MAX_STEPS = 800
+MAX_STEPS = 550
 
 # Action: delta velocity added to Pi_g output  (dx, dy) in [-1,1]
 ACTION_SCALE = 0.35              # max correction per step (grid units)
 BASE_SPEED   = 0.12              # Pi_g follows path at this speed
 
 # Reward shaping
-R_GOAL         =  200.0
-R_COLLISION    = -100.0
+R_GOAL         =  300.0
+R_COLLISION    = -150.0
 R_STEP         =   -0.05
 R_DEVIATION    =   -0.02         # per unit deviation from global path
-R_PATH_CLEAR   =    0.15         # rewarded when corridor ahead is clear
+R_PATH_CLEAR   =    0.075         # rewarded when corridor ahead is clear
 
-N_HUMANS   = 20
+N_HUMANS   = 30
 N_BOXES    = 10
 LIDAR_RAYS = 36
-LIDAR_RANGE = 7.0                # grid units
+LIDAR_RANGE = 2.0                # grid units
 
 # ─── FIXED WAREHOUSE RACKS (grid cells that are permanently blocked) ──────────
 def build_rack_map():
@@ -422,7 +422,7 @@ class WarehouseNavEnv(gym.Env):
 
 
 # ─── TRAINING ────────────────────────────────────────────────────────────────
-def train(total_timesteps=1_000_000, n_envs=8, checkpoint_dir="checkpoints"):
+def train(total_timesteps=1_000_000, n_envs=8, checkpoint_dir="checkpoints_2"):
     os.makedirs(checkpoint_dir, exist_ok=True)
 
     def make_env():
